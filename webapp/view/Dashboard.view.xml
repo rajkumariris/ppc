@@ -1,0 +1,30 @@
+<mvc:View
+xmlns="sap.m"
+xmlns:m="sap.m"
+xmlns:mvc="sap.ui.core.mvc"
+xmlns:l="sap.ui.layout"
+xmlns:core="sap.ui.core"
+controllerName="ats.controller.Dashboard"
+>
+
+<Page id="dashboardPage"  >
+  <customHeader>
+    <core:Fragment fragmentName="ats.fragments.Header" type="XML" />
+  </customHeader>
+
+  <content >
+    <l:Grid id="dashboardGrid" containerQuery="true" defaultSpan="L2 M3 S6" class="gridout">
+      <l:content >
+        <m:GenericTile id="dealcapture" header="Deal Capture" class="sapUiTinyMarginEnd sapUiTinyMarginBottom box" press="onDealCaptureTilePress"/>
+        <m:GenericTile id="contracts" header="Contracts (PDF Templates)" class="sapUiTinyMarginEnd sapUiTinyMarginBottom box"/>
+        <m:GenericTile id="tile3" header="Tile 3" class="sapUiTinyMarginEnd sapUiTinyMarginBottom box"/>
+        <m:GenericTile id="rolemanagement" header="Role Management" visible="{= ${user>/role}==='SUPER'}" class="sapUiTinyMarginEnd sapUiTinyMarginBottom box"/>
+        <m:GenericTile id="systemconfig" header="System Configuration" visible="{= ${user>/role}==='SUPER'}" class="sapUiTinyMarginEnd sapUiTinyMarginBottom box"/>
+        <m:GenericTile id="reportsnconfig" header="Reports and Configuration" class="sapUiTinyMarginEnd sapUiTinyMarginBottom box"/>
+      </l:content>
+    </l:Grid>
+  </content>
+ 
+</Page>
+
+</mvc:View>

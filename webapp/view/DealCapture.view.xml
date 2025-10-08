@@ -1,0 +1,190 @@
+<mvc:View
+ xmlns:smartfilterbar="sap.ui.comp.smartfilterbar"
+xmlns="sap.m"
+xmlns:mvc="sap.ui.core.mvc"
+xmlns:core="sap.ui.core"
+xmlns:f="sap.f"
+ 	xmlns:fb="sap.ui.comp.filterbar"
+controllerName="ats.controller.DealCapture"
+>
+
+<Page id="dealCapturePage" title="Deal Capture">
+  <customHeader>
+    <core:Fragment fragmentName="ats.fragments.Header" type="XML" />
+  </customHeader>
+  
+  <content>
+    <HBox width="100%" >
+    <VBox id="filterVBox" class="sapUiMediumMargin" width="70%">
+        
+      <fb:FilterBar 
+      
+      id="filterbar" 
+      persistencyKey="myPersKey" 
+      useToolbar="false" 
+      search="onSearch"
+      filterChange="onFilterChange" 
+      afterVariantLoad=".onAfterVariantLoad"
+      >
+        <fb:filterGroupItems>
+								<fb:FilterGroupItem name="Name" label="Name" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<MultiComboBox
+											name="Name"
+											selectionChange=".onSelectionChange"
+											items="{
+												path: '/Products',
+												templateShareable: true
+											}"
+										>
+											<core:Item key="{ProductID}" text="{ProductID}"/>
+										</MultiComboBox>
+									</fb:control>
+								</fb:FilterGroupItem>
+                	<fb:FilterGroupItem name="ProductName" label="ProductName" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<MultiComboBox
+											name="Name"
+											selectionChange=".onSelectionChange"
+											items="{
+												path: '/Products',
+												templateShareable: true
+											}"
+										>
+											<core:Item key="{ProductName}" text="{ProductName}"/>
+										</MultiComboBox>
+									</fb:control>
+								</fb:FilterGroupItem>
+                	<fb:FilterGroupItem name="SupplierID" label="SupplierID" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<MultiComboBox
+											name="Name"
+											selectionChange=".onSelectionChange"
+											items="{
+												path: '/Products',
+												templateShareable: true
+											}"
+										>
+											<core:Item key="{SupplierID}" text="{SupplierID}"/>
+										</MultiComboBox>
+									</fb:control>
+								</fb:FilterGroupItem>
+							</fb:filterGroupItems>
+
+      </fb:FilterBar>
+        
+          
+    </VBox>
+    <VBox id="buttonVBox" width="30%" class="sapUiMediumMargin">
+        <Button id="createNewDealButton" text="Create New Deal" type="Emphasized" press="onCreateNewDeal" />
+        <Button id="applyfilters" text="Apply Filters" type="Emphasized" press="onCreateNewDeal" />
+        <Button id="toggleModeButton" text="Switch to Edit Mode" type="Default" press="onToggleMode" class="sapUiSmallMarginTop" />
+    </VBox>
+ </HBox>   
+     <Label id="hrLine" text="" class="sapUiSmallMarginTop sapUiSmallMarginBottom  hrLine" 
+       width="80%" design="Bold"
+       />
+    <VBox id="dealListVBox" class="sapUiMediumMargin">
+      <!-- <Table id="dealTable" inset="false" items="{/Customers}">
+        <columns>
+          <Column id="dealIdColumn">
+          <Text id="dealIdColumnText" text="Deal ID" />
+          </Column>
+          <Column id="dealNameColumn">
+          <Text id="dealNameColumnText" text="Deal Name" />
+          </Column>
+          <Column id="statusColumn">
+          <Text id="statusColumnText" text="Status" />
+          </Column>
+           <Column id="client1">
+          <Text id="client" text="Client" />
+          </Column>
+             <Column id="date">
+          <Text id="datepicker" text="Created On" />
+          </Column>
+          <Column id="edit11">
+          <Text id="edit1" text="Modify" />
+          </Column>
+
+        </columns> -->
+        <!-- <items>
+          <ColumnListItem id="dealColumnListItem">
+            <cells> -->
+              <!-- Deal ID - Always read-only -->
+              <!-- <Input id="dealIdText" value="{CustomerId}" editable="false" /> -->
+              
+              <!-- Deal Name - Editable -->
+             
+                
+                <!-- <Input id="dealNameInput" value="{CompanyName}" editable="false"/> -->
+              
+              
+              <!-- Status - Editable -->
+               <!-- <VBox id="statusVBox"> -->
+                <!-- <Text id="statusText" text="{status}"  /> -->
+                <!-- <ComboBox id="statusComboBox" selectedKey="{status}" editable="false">
+                  <core:Item id="statusActive" key="Active" text="Active" />
+                  <core:Item id="statusPending" key="Pending" text="Pending" />
+                  <core:Item id="statusCompleted" key="Completed" text="Completed" />
+                </ComboBox> -->
+              <!-- </VBox> -->
+              
+              <!-- Client - Editable -->
+              
+                <!-- <Text id="clientText" text="{client}" visible="{viewModel>/viewMode}" /> -->
+                <!-- <Input id="clientInput" value="{UnitPrice}" editable="false" /> -->
+             
+              
+              <!-- Date -->
+              <!-- <Text id="datepick" text="{Date}" /> -->
+              
+              <!-- Action Button -->
+              <!-- <Button id="editButton" text="Edit" type="Emphasized" press="" /> -->
+            <!-- </cells>
+          </ColumnListItem>
+        </items>
+      </Table> -->
+     
+				<Table
+					id="table"
+					inset="false"
+					items="{
+						path: '/Products'
+					}"
+				>
+					<columns>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Name"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Category"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="SupplierName"/>
+						</Column>
+            <Column >
+               <Text text="Action"/>
+            </Column>
+					</columns>
+
+					<items>
+						<ColumnListItem vAlign="Middle">
+							<cells>
+               
+               <Input id="clientInput" value="{ProductID}" editable="false" /> 
+								<!-- <ObjectIdentifier title="{ProductID}" text="{ProductID}" /> -->
+								<Input id="clientInput2" value="{ProductName}" editable="false" /> 
+								<Input id="clientInput3" value="{SupplierID}" editable="false" /> 
+                <Button id="editButton" text="Edit" type="Emphasized" press="onToggleEdit" ></Button>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			
+
+ </VBox>
+    </content>
+  
+
+</Page>
+</mvc:View>

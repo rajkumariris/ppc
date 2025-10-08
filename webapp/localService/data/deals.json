@@ -1,0 +1,22 @@
+{
+  "deals": [
+    {
+      "dealId": "D001",
+      "dealName": "Oil Trade Deal",
+      "status": "Active",
+      "client": "Petromax Corp"
+    },
+    {
+      "dealId": "D002",
+      "dealName": "Gas Supply Agreement",
+      "status": "Pending",
+      "client": "Energy Solutions Inc"
+    },
+    {
+      "dealId": "D003",
+      "dealName": "Renewable Energy Contract",
+      "status": "Completed",
+      "client": "Green Power Ltd"
+    }
+  ]
+}

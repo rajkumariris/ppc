@@ -1,0 +1,205 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "ats",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.6",
+      "toolsId": "6115da0e-19bf-4314-be9e-96691c6ddc21"
+    },
+      "dataSources": {
+     
+       
+      "mainService": {
+        "uri": "/v2/Northwind/Northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "",
+          "odataVersion": "2.0"
+        }
+      }
+    
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+
+
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.140.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.comp": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ats.i18n.i18n"
+        }
+      },
+       "": {
+        "dataSource": "mainService",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "OneWay",
+          "defaultCountMode": "Request"
+        }
+      },
+       "localService": {
+            "dataSource": "localService",
+            "type": "sap.ui.model.json.JSONModel",
+            "settings": {
+                "defaultBindingMode": "TwoWay"
+            }
+        }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "ats.view",
+        "async": true,
+        "viewPath": "ats.view"
+      },
+      "routes": [
+        {
+          "name": "Dashboard",
+          "pattern": "",
+          "target":[
+            "Dashboard"
+          ]
+        },
+        {
+          "name": "DealCapture",
+          "pattern": "dealcapture",
+          "target":[
+            "DealCapture"
+          ]
+        },
+        {
+          "name": "RouteView1",
+          "pattern": "/dev",
+          "target": [
+            "TargetView1"
+          ]
+        },{
+          "name":"Assets",
+          "pattern":"assets",
+          "target":[
+            "Assets"
+          ]
+        },{
+          "name":"Maintenance",
+          "pattern":"maintenance",
+          "target":[
+            "Maintenance"
+          ]
+        },{
+          "name": "ReportSheet",
+          "pattern": "reportsheet",
+          "target":[
+            "ReportSheet"
+          ]
+        },
+        {
+          "name": "UploadImage",
+          "pattern": "uploadimage",
+          "target":[
+            "UploadImage"
+          ]
+        },{
+          "name": "Raj",
+          "pattern": "raj",
+          "target": ["Raj"]
+        }
+        
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "name": "View1"
+        },
+        "Dashboard":{
+          "viewId": "Dashboard",
+          "viewName":"Dashboard"
+        },
+        "DealCapture":{
+          "viewId": "DealCapture",
+          "viewName":"DealCapture"
+        },
+        "Assets":{
+          "viewId": "Assets",
+          "viewName":"Assets"
+        },
+        "Maintenance": {
+          "viewId": "maintenance",
+          "viewName": "Maintenance"
+        },
+        "ReportSheet":{
+          "viewId": "reportsheet",
+          "viewName": "ReportSheet"
+        },
+        "UploadImage":{
+          "viewId": "uploadimage",
+          "viewName": "Upload"
+        },
+        "Raj": {
+          "viewId": "Raj",
+          "viewName": "Raj"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "ats.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

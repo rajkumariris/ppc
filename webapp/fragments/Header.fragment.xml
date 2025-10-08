@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Toolbar id="myHeader"  width="100%">
+        <OverflowToolbar width="80%" class="sapUiLargeMarginBegin">
+            <Text id="parPacificText" text="PAR PACIFIC" textAlign="Center" class="sapUiSmallMargin"/>
+            <ToolbarSpacer />
+                <Text id="dashboardText" text="Dashboard" class="sapUiSmallMargin" />
+                <Text id="dealsText" text="Deals" class="sapUiSmallMargin" />
+                <Text id="reportsText" text="Reports" class="sapUiSmallMargin" />
+                <Text id="profileText" text="Profile" class="sapUiSmallMargin" />
+                <Text id="adminText" text="Admin" class="sapUiSmallMargin" />
+        </OverflowToolbar>
+        
+    </Toolbar>
+</core:FragmentDefinition>

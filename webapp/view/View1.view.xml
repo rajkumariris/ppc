@@ -1,0 +1,5 @@
+<mvc:View controllerName="ats.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    
+</mvc:View>
